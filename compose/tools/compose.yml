@@ -97,8 +97,8 @@ services:
       RESIN_PORT: 2260
     networks:
       - lan
-    # ports:
-    #   - "2260:2260"
+    ports:
+      - "2260:2260"
     volumes:
       - ${DATA}/resin/cache:/var/cache/resin
       - ${DATA}/resin/state:/var/lib/resin
