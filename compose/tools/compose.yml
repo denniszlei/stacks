@@ -35,6 +35,7 @@ services:
       # See https://github.com/qdm12/gluetun-wiki/blob/main/setup/servers.md#update-the-vpn-servers-list
       - UPDATER_PERIOD=72h
       - HTTPPROXY=on
+      - DNS_UNBLOCK_HOSTNAMES=mobile.pipe.aria.microsoft.com
 
   gsocks:
     image: "serjs/go-socks5-proxy:latest"
@@ -104,6 +105,10 @@ services:
       - ${DATA}/resin/cache:/var/cache/resin
       - ${DATA}/resin/state:/var/lib/resin
       - ${DATA}/resin/log:/var/log/resin
+    depends_on:
+      gluetun:
+        condition: service_healthy
+
 
   it-tools:
     image: "corentinth/it-tools:latest"
