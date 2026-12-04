@@ -95,6 +95,7 @@ services:
       RESIN_PROXY_TOKEN: "${RESIN_PROXY_TOKEN}" # Change to your proxy password
       RESIN_LISTEN_ADDRESS: 0.0.0.0
       RESIN_PORT: 2260
+      RESIN_NODE_DNS_UPSTREAMS: '["local"]'
     networks:
       - lan
     ports:
