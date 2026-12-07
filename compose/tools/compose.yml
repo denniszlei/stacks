@@ -2,6 +2,7 @@ networks:
   lan:
     external: true
 
+
 services:
   gluetun:
     image: qmcgaw/gluetun:latest
