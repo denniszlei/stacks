@@ -7,6 +7,7 @@ services:
   gluetun:
     image: qmcgaw/gluetun:latest
     container_name: gluetun
+    restart: unless-stopped
     # line above must be uncommented to allow external containers to connect.
     # See https://github.com/qdm12/gluetun-wiki/blob/main/setup/connect-a-container-to-gluetun.md#external-container-to-gluetun
     cap_add:
@@ -107,8 +108,8 @@ services:
       - ${DATA}/resin/state:/var/lib/resin
       - ${DATA}/resin/log:/var/log/resin
     depends_on:
-      gluetun:
-        condition: service_healthy
+      - gluetun
+        # condition: service_healthy
 
 
   it-tools:
