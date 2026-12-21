@@ -154,10 +154,11 @@ services:
       # API key clients must present on /v1/*. Set a strong value on the host
       # (env or .env file) before exposing the port; empty accepts any key.
       API_KEY: "${CLAUDE_API_KEY}"
+      # Password for /admin and /api/admin/* (falls back to API_KEY if empty).
+      ADMIN_PASSWORD: "${CLAUDE_ADMIN_PASS}"
+      # Set to 1 when serving /admin behind HTTPS.
+      ADMIN_COOKIE_SECURE: "1"     
     volumes:
-      # Persist the signed-in browser profile + cached token across restarts.
-      # Sign in once on the host (`python -m copilot login`) so this folder is
-      # populated; the container only does the headless token refresh.
       - ${DATA}/copilot2api/session:/app/session
     restart: unless-stopped
 
