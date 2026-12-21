@@ -133,6 +133,9 @@ services:
     container_name: ciallo-ms365-proxy
     # ports:
     #   - "8000:8000"
+    environment:
+      - API_KEY=${CLAUDE_API_KEY}
+      - ADMIN_PASSWORD=${CLAUDE_ADMIN_PASS}
     volumes:
       - ${DATA}/ciallo-ms365-proxy/chrome:/chrome-profile
       # 必须是持久卷，不能换成 tmpfs：个人版续期依赖的微软账号会话就存在
