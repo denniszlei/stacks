@@ -130,6 +130,7 @@ services:
 
   copilot2api:
     image: ghcr.io/denniszlei/windows-copilot-api:latest
+    container_name: copilot2api
     # ports:
     #   - "8000:8000"
     networks:
