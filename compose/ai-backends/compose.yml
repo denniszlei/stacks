@@ -134,8 +134,6 @@ services:
     #   - "8000:8000"
     networks:
       - lan
-    restart:
-      - unless-stopped
     environment:
       # Bind inside the container; the host port is set under `ports` above.
       HOST: "0.0.0.0"
@@ -155,6 +153,7 @@ services:
       # API key clients must present on /v1/*. Set a strong value on the host
       # (env or .env file) before exposing the port; empty accepts any key.
       API_KEY: "${CLAUDE_API_KEY}"
+    volumes:
       # Persist the signed-in browser profile + cached token across restarts.
       # Sign in once on the host (`python -m copilot login`) so this folder is
       # populated; the container only does the headless token refresh.
