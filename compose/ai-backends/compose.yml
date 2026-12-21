@@ -128,20 +128,36 @@ services:
       # 不挂 :ro：面板「配置」页需要写回此文件（保存后热生效）。
       - ${DATA}/workbuddy2api/config.json:/app/config.json
 
-  ciallo:
-    image: ghcr.io/murasamecyan/ciallo-ms-365-openai-proxy-docker:multi
-    container_name: ciallo-ms365-proxy
+  copilot2api:
+    image: ghcr.io/denniszlei/windows-copilot-api:latest
     # ports:
     #   - "8000:8000"
-    environment:
-      - ADMIN_PASSWORD=${CLAUDE_ADMIN_PASS}
-    volumes:
-      - ${DATA}/ciallo-ms365-proxy/chrome:/chrome-profile
-      # 必须是持久卷，不能换成 tmpfs：个人版续期依赖的微软账号会话就存在
-      # /home/app/token/profiles/<account-id>-consumer 里，丢了要人工重登一次。
-      - ${DATA}/ciallo-ms365-proxy/token:/home/app/token
-    restart: unless-stopped
-    shm_size: "1gb"
     networks:
       - lan
+    restart:
+      - unless-stopped
+    environment:
+      # Bind inside the container; the host port is set under `ports` above.
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      # Consumer tier: premium | free | paid_consumer
+      COPILOT_TIER: "${COPILOT_TIER:-premium}"
+      # Self-imposed rate limit (see server/config.py). Tune to your account.
+      RATE_LIMIT_RPM: "${RATE_LIMIT_RPM:-12}"
+      RATE_LIMIT_BURST: "${RATE_LIMIT_BURST:-4}"
+      # Tool-calling emulation: router (default) | native | off
+      TOOL_PLANNING_MODE: "${TOOL_PLANNING_MODE:-router}"
+      MAX_TOOL_CALLS_PER_TURN: "${MAX_TOOL_CALLS_PER_TURN:-4}"
+      # Upstream chat concurrency cap (1 = conservative serial default)
+      MAX_CONCURRENCY: "${MAX_CONCURRENCY:-1}"
+      # Headless container: never attempt interactive browser login.
+      AUTO_LOGIN: "0"
+      # API key clients must present on /v1/*. Set a strong value on the host
+      # (env or .env file) before exposing the port; empty accepts any key.
+      API_KEY: "${CLAUDE_API_KEY}"
+      # Persist the signed-in browser profile + cached token across restarts.
+      # Sign in once on the host (`python -m copilot login`) so this folder is
+      # populated; the container only does the headless token refresh.
+      - ${DATA}/copilot2api/session:/app/session
+    restart: unless-stopped
 
