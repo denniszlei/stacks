@@ -128,6 +128,18 @@ services:
       # 不挂 :ro：面板「配置」页需要写回此文件（保存后热生效）。
       - ${DATA}/workbuddy2api/config.json:/app/config.json
 
-
-
+  ciallo:
+    image: ghcr.io/murasamecyan/ciallo-ms-365-openai-proxy-docker:multi
+    container_name: ciallo-ms365-proxy
+    # ports:
+    #   - "8000:8000"
+    volumes:
+      - ${DATA}/ciallo-ms365-proxy/chrome:/chrome-profile
+      # 必须是持久卷，不能换成 tmpfs：个人版续期依赖的微软账号会话就存在
+      # /home/app/token/profiles/<account-id>-consumer 里，丢了要人工重登一次。
+      - ${DATA}/ciallo-ms365-proxy/token:/home/app/token
+    restart: unless-stopped
+    shm_size: "1gb"
+    networks:
+      - lan
 
