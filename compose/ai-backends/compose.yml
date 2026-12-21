@@ -134,7 +134,6 @@ services:
     # ports:
     #   - "8000:8000"
     environment:
-      - API_KEY=${CLAUDE_API_KEY}
       - ADMIN_PASSWORD=${CLAUDE_ADMIN_PASS}
     volumes:
       - ${DATA}/ciallo-ms365-proxy/chrome:/chrome-profile
